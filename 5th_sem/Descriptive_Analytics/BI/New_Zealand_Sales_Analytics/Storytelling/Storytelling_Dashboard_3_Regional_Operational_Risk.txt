@@ -1,0 +1,68 @@
+====================================================================================================
+EXECUTIVE STORYTELLING REPORT: DASHBOARD 3 – "REGIONAL & OPERATIONAL RISK FORENSICS"
+Power BI Page: Regional & Operational Risk (ID: c3d4e5f601a2b3c4d5e6) | Excel Sheet: Regional_Risk_Forensics
+Time Horizon: January 1, 2023 – May 13, 2024 | Audit Scope: 88 Loss-Making Orders & Risk Exposure
+====================================================================================================
+
+1. STRATEGIC CONTEXT & RISK AUDIT CHARTER
+----------------------------------------------------------------------------------------------------
+This dashboard is the forensic investigative tool designed for the Chief Risk Officer (CRO), VP of Supply Chain, 
+and Internal Audit committee. While macro reports show positive enterprise profits, this dashboard uncovers 
+the operational margin leakage eroding bottom-line returns: specifically, the 88 unprofitable transactions 
+that drained $4,278.82 in direct margin loss.
+
+2. CORE RISK KPIS & SCORECARD BENCHMARKS
+----------------------------------------------------------------------------------------------------
+  • Total Loss Drain Amount:  -$4,278.82 NZD  (Direct bottom-line margin erosion)
+  • Total Loss-Making Orders: 88 Orders       (17.64% of total enterprise volume)
+  • Loss Order Rate:          17.6%           (Roughly 1 in every 5.7 orders incurs a loss)
+  • Profitable Order Rate:    82.4%           (411 transactions generating $100,101.16 gross profit)
+  • Average Profit / Order:   $192.03 NZD     (Net baseline across all orders)
+  • Profitable Order Avg:     $243.56 NZD     (True profit potential if loss orders are remediated!)
+
+3. VISUAL ARCHITECTURE & DETAILED NARRATIVE BREAKDOWN
+----------------------------------------------------------------------------------------------------
+[Visual 1] Regional Sales & Profit Distribution
+  - Visual Type: Clustered Column Chart (Metropolitan Benchmark)
+  - Categories: Auckland, Christchurch, Dunedin, Hamilton, Wellington
+  - Narrative Insight:
+    All 5 metropolitan regions remain profitable overall, but regional risk varies dramatically:
+    * Christchurch: $108,707.96 Sales | $19,675.29 Profit | 18.10% Margin (108 orders, 17 losses)
+    * Auckland:     $103,962.62 Sales | $18,970.62 Profit | 18.25% Margin (99 orders, 19 losses)
+    * Wellington:   $102,965.87 Sales | $18,941.51 Profit | 18.30% Margin (102 orders, 19 losses)
+    * Dunedin:      $96,730.29 Sales  | $19,873.34 Profit | 20.54% Margin (91 orders, 14 losses)
+    * Hamilton:     $99,800.93 Sales  | $18,361.58 Profit | 18.40% Margin (99 orders, 19 losses)
+    Dunedin boasts the lowest loss order incident rate (15.38%) and the highest total net profit despite having 
+    the smallest sales volume. Auckland and Hamilton suffer the highest loss concentration (19.19%).
+
+[Visual 2] Order Volume Share by Metropolitan Hub
+  - Visual Type: Proportional Donut Chart
+  - Slices: 5 Cities (Christchurch 21.6%, Wellington 20.4%, Auckland 19.8%, Hamilton 19.8%, Dunedin 18.2%)
+  - Narrative Insight:
+    Transaction distribution is exceptionally uniform across the country. Operational losses are not caused 
+    by geographic delivery black-holes, but rather by nationwide discounting policies and product freight subsidies.
+
+[Visual 3] Transaction Audit & Margin Variance Ledger (High Risk Orders)
+  - Visual Type: Forensic Order Audit Table
+  - Focus: Top 15 Most Severe Outlier Loss Transactions
+  - Key Discoveries:
+    * Worst Loss Order: NZ-ORD-4 in Auckland on Product-26 (Electronics) -> -$88.58 net profit on $1,059.98 sales.
+    * Order NZ-ORD-155 in Wellington on Product-2 (Home Decor) -> -$83.74 net profit on $1,288.50 sales.
+    * Order NZ-ORD-421 in Christchurch on Product-14 (Books) -> -$82.68 net profit on $1,170.83 sales.
+    * Crucial Finding: Losses do NOT occur on small orders; they occur on large orders exceeding $1,000 where 
+      uncontrolled percentage discounting or excessive shipping allowances wipe out the margin.
+
+4. RISK MITIGATION ACTIONS & POLICY REFORMS
+----------------------------------------------------------------------------------------------------
+  1. Implement Minimum Margin Threshold Gates: Configure ERP and e-commerce systems to block checkout 
+     or require manager sign-off if an order's projected margin falls below 5%.
+  2. Cap Promotional Discount Stacking: Forensic ledger review proves that high-value orders ($1,000+) 
+     became negative due to stacked promo codes. Impose a hard discount floor.
+  3. Restructure Bulky Goods Shipping in Auckland/Hamilton: Review courier tier agreements for heavy items 
+     in northern transit routes where freight overages drove margin collapse.
+
+5. INTERACTION & FILTERING GUIDE
+----------------------------------------------------------------------------------------------------
+  • Filter by 'Focus Region' to see the exact loss orders occurring in your local distribution hub.
+  • Filter by 'Focus Category' to detect whether Electronics or Home Decor carries more loss transactions.
+====================================================================================================

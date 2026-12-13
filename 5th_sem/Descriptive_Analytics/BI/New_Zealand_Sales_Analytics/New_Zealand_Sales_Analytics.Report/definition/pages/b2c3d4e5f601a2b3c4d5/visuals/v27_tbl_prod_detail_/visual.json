@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "v27_tbl_prod_detail_",
+  "position": {
+    "x": 24,
+    "y": 476,
+    "z": 1060,
+    "height": 228,
+    "width": 1232,
+    "tabOrder": 1060
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Product",
+              "nativeQueryRef": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Category",
+              "nativeQueryRef": "Category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Total Orders"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Total Orders",
+              "nativeQueryRef": "Total Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Total Sales"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Total Profit"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Total Profit",
+              "nativeQueryRef": "Total Profit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Profit Margin %"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Profit Margin %",
+              "nativeQueryRef": "Profit Margin %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "New_Zealand_Sales_and_Profit_Dataset"
+                    }
+                  },
+                  "Property": "Average Order Value"
+                }
+              },
+              "queryRef": "New_Zealand_Sales_and_Profit_Dataset.Average Order Value",
+              "nativeQueryRef": "Average Order Value"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Granular Product Performance & Profitability Ledger'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+====================================================================================================
+EXECUTIVE STORYTELLING REPORT: DASHBOARD 2 – "CATEGORY & PRODUCT DEEP-DIVE"
+Power BI Page: Category & Product Deep-Dive (ID: b2c3d4e5f601a2b3c4d5) | Excel Sheet: Category_Product_DeepDive
+Time Horizon: January 1, 2023 – May 13, 2024 | Scope: 30 SKUs Across 5 Merchandise Categories
+====================================================================================================
+
+1. STRATEGIC CONTEXT & MERCHANDISING CHARTER
+----------------------------------------------------------------------------------------------------
+This dashboard is engineered for Chief Commercial Officers (CCO), Category Managers, and Merchandising Directors. 
+It pivots from macro aggregate numbers down to granular product-level unit economics. Its purpose is to uncover 
+which products act as profit powerhouses, which are reliable cash cows, and which tie up working capital 
+while eroding profitability.
+
+2. CORE MERCHANDISING KPIS & SCORECARD BENCHMARKS
+----------------------------------------------------------------------------------------------------
+  • Top Category Sales:   $121,570.83 NZD (Clothing – 118 orders, AOV $1,030.26)
+  • Top Category Profit:  $23,348.60 NZD  (Clothing – 19.21% profit margin)
+  • Top Margin Category:  20.17%          (Books – $19,033.45 profit on $94,360.59 sales)
+  • Star SKU Profit:      $5,712.10 NZD   (Product-10 – Electronics, 26.57% net margin)
+  • Active Catalog SKUs:  30 Products     (Spanning 5 categories with 100% active order traction)
+
+3. VISUAL ARCHITECTURE & DETAILED NARRATIVE BREAKDOWN
+----------------------------------------------------------------------------------------------------
+[Visual 1] Category Sales vs. Net Profit Comparison
+  - Visual Type: Clustered Column Chart (Side-by-Side Dual Measure)
+  - X-Axis: 5 Merchandise Categories | Y-Axis: NZD Currency
+  - Series: Blue (Gross Sales) vs Green (Net Profit)
+  - Narrative Insight:
+    Clothing generates the highest gross volume ($121.6K) and highest raw profit ($23.3K). 
+    However, Books demonstrates higher margin conversion (20.17% vs Clothing's 19.21% and Electronics' 17.58%). 
+    Toys and Home Decor generate near-identical sales ($100.8K vs $106.4K) and healthy margins (18.82% and 18.06%).
+
+[Visual 2] Top 10 Profit Contributor SKUs
+  - Visual Type: Horizontal Ranking Bar Chart
+  - Metric: Net Retained Operating Profit
+  - Narrative Insight:
+    * Product-10: $5,712.10 Profit | $21,495.77 Sales | 26.57% Margin (Uncontested Profit Leader)
+    * Product-29: $4,759.73 Profit | $16,362.87 Sales | 29.09% Margin (Top Margin Percentage in Catalog!)
+    * Product-18: $4,588.22 Profit | $21,208.76 Sales | 21.63% Margin
+    * Product-5:  $4,510.45 Profit | $22,467.48 Sales | 20.08% Margin
+    * Product-24: $4,416.71 Profit | $18,746.06 Sales | 23.56% Margin
+    The top 5 products alone generate $23,987.21 in net profit—accounting for 25.03% of the enterprise total.
+
+[Visual 3] Comprehensive SKU Commercial Performance Ledger
+  - Visual Type: Granular Tabular Audit Ledger with Formatted Subtotals
+  - Columns: Category, Product, Orders, Gross Revenue, Net Profit, Margin %, AOV
+  - Narrative Insight:
+    The ledger exposes severe margin dispersion across the catalog. While Product-29 achieves a 29.09% margin 
+    and Product-10 achieves 26.57%, Product-1 in Home Decor delivers only 7.84% margin ($847.11 profit on $10,803.93 sales) 
+    and Product-6 in Toys delivers only 8.67% margin ($1,565.13 profit on $18,043.77 sales). 
+    Product-6 moves significant volume (19 orders) but returns less than one-third the profit of Product-10.
+
+4. MERCHANDISING DECISIONS & CATALOG OPTIMIZATION
+----------------------------------------------------------------------------------------------------
+  1. Prioritize Product-10 & Product-29 in Marketing Spend: Reallocate digital ad spend and prime shelf space 
+     to these high-margin stars. Product-29's 29.09% margin makes every incremental unit exceptionally accretive.
+  2. Implement Repricing for Product-1 and Product-6: Conduct a supplier cost audit and raise prices by 8-10%. 
+     Because Product-6 currently yields only 8.67%, any freight cost escalation will push it into net loss territory.
+  3. Rationalize Slow-Moving, Low-Margin SKUs: Bundle Product-1 with high-margin Home Decor items to clear inventory.
+
+5. INTERACTION & FILTERING GUIDE
+----------------------------------------------------------------------------------------------------
+  • Filter by 'Focus Category' to isolate the top and bottom performing SKUs within Clothing, Books, or Electronics.
+  • Cross-filter by 'Focus Region' to detect whether SKU preferences differ between North and South Islands.
+====================================================================================================

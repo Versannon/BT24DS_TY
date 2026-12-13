@@ -1,0 +1,62 @@
+====================================================================================================
+EXECUTIVE STORYTELLING REPORT: DASHBOARD 6 – "PROFIT & MARGINS QUICKVIEW"
+Power BI Page: Profit & Margins QuickView (ID: f601a2b3c4d5e6f7a8b9) | Excel Sheet: Profit_Margins_QuickView
+Time Horizon: January 1, 2023 – May 13, 2024 | Design: Clean, Emerald-Accented Financial Health View
+====================================================================================================
+
+1. STRATEGIC CONTEXT & FINANCIAL HEALTH CHARTER
+----------------------------------------------------------------------------------------------------
+Created for Financial Controllers, Treasurers, and Business Unit Finance Managers. This dashboard strips away 
+top-line volume metrics to focus exclusively on retained bottom-line profitability and capital productivity. 
+It provides an uncluttered answer to:
+  (a) How much actual cash profit did the enterprise generate across the 17 months?
+  (b) What is our net operating margin rate, and is it trending within healthy thresholds?
+  (c) Which categories and regions deliver the most net profit to the bottom line?
+
+2. CORE PROFITABILITY KPIS & SCORECARD BENCHMARKS
+----------------------------------------------------------------------------------------------------
+  • Total Net Operating Profit: $95,822.34 NZD  (Net earnings retained by the business)
+  • Profit Margin Rate:         18.71%          (Net profit as a percentage of gross sales)
+  • Average Profit Per Order:   $192.03 NZD     (Net cash retained on every transaction)
+
+3. VISUAL ARCHITECTURE & DETAILED NARRATIVE BREAKDOWN
+----------------------------------------------------------------------------------------------------
+[Visual 1] Monthly Profit Trajectory (17 Months)
+  - Visual Type: Single-Measure Trend Line Chart (Emerald Green theme)
+  - Metric: Net Operating Profit ($ NZD)
+  - Narrative Insight:
+    Net profit trajectory tracks healthy positive cash generation across every single calendar month. 
+    Peak monthly profit exceeded $6,500 during July/August 2023. At no point in the 17-month history did the 
+    enterprise suffer an aggregate net negative month, proving overarching operational resilience.
+
+[Visual 2] Net Profit by Product Category
+  - Visual Type: Clustered Column Chart (Emerald Green)
+  - Totals by Category:
+    * Clothing:    $23,348.60 NZD (19.21% margin) – Primary cash contributor
+    * Dunedin/Books: $19,033.45 NZD (20.17% margin) – Top percentage efficiency
+    * Home Decor:  $19,207.13 NZD (18.06% margin)
+    * Toys:        $18,962.24 NZD (18.82% margin)
+    * Electronics: $15,670.92 NZD (17.58% margin)
+  - Narrative Insight:
+    While Electronics generated nearly $90K in sales, it produced $7.7K less profit than Clothing and $3.4K 
+    less profit than Books, demonstrating that raw tech sales require stricter margin discipline.
+
+[Visual 3] Regional Net Profit Comparison (Metropolitan Footprint)
+  - Visual Type: Clustered Column Chart (Teal Blue)
+  - Profit by City:
+    * Dunedin:      $19,873.34 NZD (20.54% margin) – #1 in Net Profit Nationwide!
+    * Christchurch: $19,675.29 NZD (18.10% margin) – #2 in Net Profit
+    * Auckland:     $18,970.62 NZD (18.25% margin) – #3 in Net Profit
+    * Wellington:   $18,941.51 NZD (18.30% margin) – #4 in Net Profit
+    * Hamilton:     $18,361.58 NZD (18.40% margin) – #5 in Net Profit
+  - Narrative Insight:
+    Dunedin proves that operational discipline outweighs raw turnover. It generated more net profit ($19,873) 
+    than Christchurch ($19,675) and Auckland ($18,971) despite generating $7,000 to $12,000 less in sales volume!
+
+4. FINANCIAL CONTROLLER DIRECTIVES
+----------------------------------------------------------------------------------------------------
+  1. Optimize Electronics Margins: Implement a 3% price adjustment across Electronics SKUs to bring category margin 
+     from 17.58% up to the enterprise benchmark of 18.71%, unlocking an immediate $1,000+ in annual profit.
+  2. Study Dunedin's Cost Structure: Conduct variance analysis on regional distribution costs between Dunedin 
+     and Hamilton to identify why Hamilton delivers $1,511 less net profit.
+====================================================================================================

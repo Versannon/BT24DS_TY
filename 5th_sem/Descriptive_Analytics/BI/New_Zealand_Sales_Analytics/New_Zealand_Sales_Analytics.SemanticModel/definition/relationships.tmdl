@@ -1,0 +1,9 @@
+relationship bb2968b7-ad8a-46ef-9aa4-b2f68d83efd9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: New_Zealand_Sales_and_Profit_Dataset.Order_Date
+	toColumn: LocalDateTable_0f6fa870-7d7a-424a-919b-f016bec54407.Date
+
+relationship Rel_Sales_Date
+	fromColumn: New_Zealand_Sales_and_Profit_Dataset.Order_Date
+	toColumn: Dim_Date.Date
+

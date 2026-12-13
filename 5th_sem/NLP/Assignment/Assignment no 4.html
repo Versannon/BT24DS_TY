@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Assignment no 4</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+        margin: 25mm 20mm 25mm 20mm;
+        color: #1e293b;
+        line-height: 1.6;
+        font-size: 11pt;
+    }
+    h1 {
+        color: #0f172a;
+        font-size: 18pt;
+        border-bottom: 2px solid #2563eb;
+        padding-bottom: 5px;
+        margin-top: 0;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 13pt;
+        margin-top: 20px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+    }
+    h3 {
+        color: #1e293b;
+        font-size: 11.5pt;
+        margin-top: 15px;
+    }
+    p {
+        margin: 8px 0;
+    }
+    ol, ul {
+        margin: 8px 0 12px 20px;
+    }
+    li {
+        margin-bottom: 6px;
+    }
+    code {
+        background: #f1f5f9;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'Consolas', monospace;
+        font-size: 10pt;
+    }
+    pre {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 10px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 9.5pt;
+    }
+    .aim {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        font-size: 10.5pt;
+    }
+</style>
+</head>
+<body>
+<h1>Assignment no. 4</h1>
+<p><strong>Course:</strong> Introduction to Natural Language Processing<br />
+<strong>Topic:</strong> Word Sense Disambiguation and Predicate-Argument Structure</p>
+<div class="aim">
+<strong>Aim:</strong> Choose the right sense of an ambiguous word, then find who did what to whom in a sentence.
+</div>
+
+<h2>Part A: WSD (5 marks)</h2>
+<ol>
+<li><strong>Using NLTK WordNet</strong>, print the synsets and glosses of <code>bank</code>, <code>bat</code> and <code>plant</code>.</li>
+<li><strong>Create six labelled sentences</strong>, two for each word, with the intended sense written by you.<br />
+<em>Example:</em> He deposited the cheque at the bank (money) and reached the river bank (river).</li>
+<li><strong>Implement three methods:</strong></li>
+<li>(i) First-sense baseline</li>
+<li>(ii) NLTK Lesk (<code>nltk.wsd.lesk</code>)</li>
+<li>(iii) Your own overlap method that counts common words between the sentence and each gloss, and says <code>unsure</code> when the best overlap is zero.</li>
+<li><strong>Show a table</strong> with the predicted sense of each method and mark right or wrong. Report accuracy for each method.</li>
+<li><strong>Explain one sentence</strong> where a method gave a wrong answer and why.</li>
+</ol>
+<h2>Part B: Predicate-argument structure (5 marks)</h2>
+<ol>
+<li><strong>Using spaCy</strong>, extract the verb, subject, object and the with or by phrase for these sentences:</li>
+<li><code>The thief broke the window with a hammer.</code></li>
+<li><code>The window was broken by the thief.</code></li>
+<li><code>The teacher gave the students a test.</code></li>
+<li><code>The door opened.</code></li>
+<li><strong>Label the roles</strong> as <code>ARG0</code> (agent), <code>ARG1</code> (patient), <code>ARG2</code> (instrument or recipient).</li>
+<li><strong>Show that the first two sentences have the same agent and patient</strong> even though their syntax differs.</li>
+<li><strong>Describe one sentence</strong> where your rules give a wrong or missing role, and say what extra knowledge would fix it.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Assignment no 3</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+        margin: 25mm 20mm 25mm 20mm;
+        color: #1e293b;
+        line-height: 1.6;
+        font-size: 11pt;
+    }
+    h1 {
+        color: #0f172a;
+        font-size: 18pt;
+        border-bottom: 2px solid #2563eb;
+        padding-bottom: 5px;
+        margin-top: 0;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 13pt;
+        margin-top: 20px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+    }
+    h3 {
+        color: #1e293b;
+        font-size: 11.5pt;
+        margin-top: 15px;
+    }
+    p {
+        margin: 8px 0;
+    }
+    ol, ul {
+        margin: 8px 0 12px 20px;
+    }
+    li {
+        margin-bottom: 6px;
+    }
+    code {
+        background: #f1f5f9;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'Consolas', monospace;
+        font-size: 10pt;
+    }
+    pre {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 10px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 9.5pt;
+    }
+    .aim {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        font-size: 10.5pt;
+    }
+</style>
+</head>
+<body>
+<h1>Assignment no. 3</h1>
+<p><strong>Course:</strong> Introduction to Natural Language Processing<br />
+<strong>Topic:</strong> Top-Down and CYK Parsing with Ambiguity Analysis</p>
+<div class="aim">
+<strong>Aim:</strong> Implement a top-down parser and a CYK parser for a small grammar, and show how many parses an ambiguous sentence has.
+</div>
+
+<h3>Grammar to use:</h3>
+<pre><code>S  -&gt; NP VP
+NP -&gt; Det N | NP PP
+VP -&gt; V NP | VP PP
+PP -&gt; P NP
+Det -&gt; the | a
+N  -&gt; man | dog | telescope | park
+V  -&gt; saw | chased
+P  -&gt; with | in
+</code></pre>
+<h3>Tasks:</h3>
+<ol>
+<li><strong>Tokenize each input sentence.</strong></li>
+<li><strong>Implement a recursive-descent (top-down) parser with backtracking.</strong> It must try every alternative of a rule, not only the first. Rewrite <code>NP -&gt; NP PP</code> and <code>VP -&gt; VP PP</code> so that the parser does not loop forever, and state how you did it.</li>
+<li><strong>Convert the grammar to Chomsky Normal Form and implement a CYK parser</strong> that stores back-pointers, so that it prints the parse tree and not only yes or no.</li>
+<li><strong>Test both parsers on:</strong></li>
+<li>(a) <code>the man saw a dog</code></li>
+<li>(b) <code>park</code></li>
+<li>(c) <code>the man saw the dog with a telescope</code></li>
+<li>(d) <code>dog the saw man a</code></li>
+<li><strong>For sentence (c), print every parse tree and the number of parses.</strong> Explain in two lines what each tree means.</li>
+<li><strong>Draw a flowchart for the CYK algorithm.</strong></li>
+</ol>
+<h3>Answer in writing (short):</h3>
+<ol>
+<li><strong>Why does a top-down parser loop on <code>NP -&gt; NP PP</code>?</strong></li>
+<li><strong>Which of your two parsers is better at reporting all parses, and why?</strong></li>
+</ol>
+</body>
+</html>

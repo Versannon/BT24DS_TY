@@ -1,0 +1,58 @@
+====================================================================================================
+EXECUTIVE STORYTELLING REPORT: DASHBOARD 5 – "SALES & REVENUE QUICKVIEW"
+Power BI Page: Sales & Revenue QuickView (ID: e5f601a2b3c4d5e6f7a8) | Excel Sheet: Sales_Revenue_QuickView
+Time Horizon: January 1, 2023 – May 13, 2024 | Design: Clean, High-Readability Focused Dashboard
+====================================================================================================
+
+1. STRATEGIC CONTEXT & SALES LEADERSHIP CHARTER
+----------------------------------------------------------------------------------------------------
+Designed specifically for Chief Commercial Officers, VP of Sales, and Regional Sales Managers who require 
+an instantaneous, distraction-free view of top-line revenue velocity. By intentionally stripping out complex 
+cost allocations and loss forensics, this dashboard answers:
+  (a) Is our top-line revenue growing on track across our 17-month operating cycle?
+  (b) Which merchandise department is driving the greatest customer spend?
+  (c) How does sales turnover rank across the 5 New Zealand regional markets?
+
+2. CORE SALES KPIS & SCORECARD BENCHMARKS
+----------------------------------------------------------------------------------------------------
+  • Total Sales Turnover:      $512,167.67 NZD  (Gross receipts across all channels)
+  • Completed Order Count:     499 Transactions (Total fulfilled commercial orders)
+  • Average Order Value (AOV): $1,026.39 NZD    (Average gross revenue per order)
+
+3. VISUAL ARCHITECTURE & DETAILED NARRATIVE BREAKDOWN
+----------------------------------------------------------------------------------------------------
+[Visual 1] Monthly Sales Revenue Momentum
+  - Visual Type: Single-Measure Trend Line Chart
+  - Metric: Total Sales Revenue ($ NZD) across calendar months
+  - Narrative Insight:
+    Demonstrates consistent, resilient revenue generation. Monthly sales consistently hold between $28,000 
+    and $35,000, with Q3 2023 delivering enterprise peak monthly revenue above $36,000. 
+    Sales stability proves that customer acquisition channels are durable across seasons.
+
+[Visual 2] Revenue Contribution by Category
+  - Visual Type: Proportional Donut Chart
+  - Slices: Clothing ($121.6K | 23.7%), Home Decor ($106.4K | 20.8%), Toys ($100.8K | 19.7%), 
+            Books ($94.4K | 18.4%), Electronics ($89.1K | 17.4%)
+  - Narrative Insight:
+    Revenue diversification is ideal. Clothing provides strong recurring cash flow, while lifestyle categories 
+    (Home Decor and Toys) capture strong seasonal gift demand.
+
+[Visual 3] Regional Sales Revenue Comparison (Ranked)
+  - Visual Type: Horizontal Clustered Bar Chart
+  - Rankings:
+    1. Christchurch: $108,707.96 NZD (21.22% share)
+    2. Auckland:     $103,962.62 NZD (20.30% share)
+    3. Wellington:   $102,965.87 NZD (20.10% share)
+    4. Hamilton:     $99,800.93 NZD  (19.49% share)
+    5. Dunedin:      $96,730.29 NZD  (18.89% share)
+  - Narrative Insight:
+    South Island's primary commerce hub (Christchurch) outpaces the North Island metropolitan center (Auckland). 
+    However, the close spread ($96.7K to $108.7K) proves that brand equity is strong nationwide.
+
+4. COMMERCIAL SALES DIRECTIVES
+----------------------------------------------------------------------------------------------------
+  1. Auckland Growth Initiative: Given Auckland's superior population demographics, its #2 sales ranking indicates 
+     an untapped market opportunity. Launch targeted digital acquisition to capture commercial leadership.
+  2. Basket Expansion in Books and Electronics: Electronics carries an AOV of $1,048; bundle with Clothing 
+     and Home Decor to push corporate basket sizes past $1,150.
+====================================================================================================

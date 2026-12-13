@@ -1,0 +1,73 @@
+====================================================================================================
+MASTER STORYTELLING & ANALYTICAL INDEX: NEW ZEALAND COMMERCIAL INTELLIGENCE SUITE
+Enterprise: Nationwide Multi-Category Retail Network | Dataset: January 1, 2023 – May 13, 2024
+Architecture: 9 Synchronized Dashboards in Power BI (.pbip) and Microsoft Excel (.xlsx)
+====================================================================================================
+
+EXECUTIVE OVERVIEW OF THE 9 DASHBOARDS
+----------------------------------------------------------------------------------------------------
+This analytical suite provides end-to-end decision intelligence across executive governance, category economics, 
+risk management, strategic growth, day-to-day tactical operations, and seasonal/temporal rhythms:
+
+--- SECTION 1: THE FOUR ADVANCED DASHBOARDS ---
+1. Dashboard 1 – "Executive Overview"
+   * File: Storytelling_Dashboard_1_Executive_Overview.txt
+   * Focus: C-Suite flight deck tracking macro revenue velocity, monthly momentum, and balanced category/regional shares.
+   * Key Finding: Peak profitability occurred in Q3 2023 (21.05% margin), proving product mix efficiency matters more than volume.
+
+2. Dashboard 2 – "Category & Product Deep-Dive"
+   * File: Storytelling_Dashboard_2_Category_Product_DeepDive.txt
+   * Focus: SKU-level profitability, unit economics, catalog stars vs margin traps.
+   * Key Finding: Product-10 is the #1 profit generator ($5,712 profit), while Product-29 is the margin champion (29.09%).
+
+3. Dashboard 3 – "Regional & Operational Risk Forensics"
+   * File: Storytelling_Dashboard_3_Regional_Operational_Risk.txt
+   * Focus: Forensic audit of 88 loss-making transactions resulting in -$4,278.82 margin leakage.
+   * Key Finding: Losses stem from stacked discounting on high-value orders ($1,000+), not micro-orders.
+
+4. Dashboard 4 – "Dynamic Growth & Strategic Portfolio Matrix"
+   * File: Storytelling_Dashboard_4_Dynamic_Growth_Explorer.txt
+   * Focus: Modern high-contrast scatter matrix mapping all 30 SKUs into strategic quadrants.
+   * Key Finding: Uncovers "Hidden Gems" (Product-29) needing volume scaling and "Volume Traps" (Product-6) needing price hikes.
+
+--- SECTION 2: THE FOUR EASY QUICKVIEW DASHBOARDS ---
+5. Dashboard 5 – "Sales & Revenue QuickView"
+   * File: Storytelling_Dashboard_5_Sales_Revenue_QuickView.txt
+   * Focus: High-readability, single-domain sales summary (Total Sales: $512,167.67, Orders: 499, AOV: $1,026.39).
+   * Key Finding: Christchurch leads gross sales ($108.7K); Clothing leads department turnover ($121.6K).
+
+6. Dashboard 6 – "Profit & Margins QuickView"
+   * File: Storytelling_Dashboard_6_Profit_Margins_QuickView.txt
+   * Focus: Clean emerald-themed view of bottom-line cash generation (Net Profit: $95,822.34, Margin: 18.71%).
+   * Key Finding: Dunedin generates the highest raw profit ($19,873.34) despite lower sales turnover.
+
+7. Dashboard 7 – "Regional Market QuickView"
+   * File: Storytelling_Dashboard_7_Regional_Market_QuickView.txt
+   * Focus: Intuitive geographic comparison across all 5 metropolitan centers.
+   * Key Finding: Exceptional national balance with each metro hub handling 18% to 22% of total order volume.
+
+8. Dashboard 8 – "Product Catalog QuickView"
+   * File: Storytelling_Dashboard_8_Product_Catalog_QuickView.txt
+   * Focus: Simple SKU leaderboard featuring top 5 best-sellers and top 5 profit maximizers.
+   * Key Finding: The top 10 SKUs generate 44.0% of total enterprise profit ($42,168.04).
+
+--- SECTION 3: THE SIMPLE SEASONAL & RHYTHMIC DASHBOARD ---
+9. Dashboard 9 – "Quarterly Rhythm & Seasonal Momentum"
+   * File: Storytelling_Dashboard_9_Quarterly_Seasonal_Momentum.txt
+   * Focus: Clean, focused temporal cadence tracking quarterly financial progression and intra-week consumer buying rhythms.
+   * Palette: Warm Autumn Amber & Burnt Copper / Terracotta & Gold (#1C1917, #D97706, #C2410C, #F59E0B, #FEF3C7).
+   * Key Finding: Q4 2023 was the highest revenue quarter ($99.48K) but Q3 2023 was the highest efficiency quarter (21.05% margin). Friday commands peak sales ($79.00K) while Saturday delivers peak net profit ($15.11K, 20.92% margin).
+
+====================================================================================================
+DIRECTORY OF SEPARATE STORYTELLING FILES:
+  • Storytelling_Dashboard_1_Executive_Overview.txt
+  • Storytelling_Dashboard_2_Category_Product_DeepDive.txt
+  • Storytelling_Dashboard_3_Regional_Operational_Risk.txt
+  • Storytelling_Dashboard_4_Dynamic_Growth_Explorer.txt
+  • Storytelling_Dashboard_5_Sales_Revenue_QuickView.txt
+  • Storytelling_Dashboard_6_Profit_Margins_QuickView.txt
+  • Storytelling_Dashboard_7_Regional_Market_QuickView.txt
+  • Storytelling_Dashboard_8_Product_Catalog_QuickView.txt
+  • Storytelling_Dashboard_9_Quarterly_Seasonal_Momentum.txt
+  • MASTER_STORYTELLING_INDEX.txt
+====================================================================================================

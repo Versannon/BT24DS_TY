@@ -1,0 +1,56 @@
+====================================================================================================
+EXECUTIVE STORYTELLING REPORT: DASHBOARD 7 – "REGIONAL MARKET QUICKVIEW"
+Power BI Page: Regional Market QuickView (ID: 01a2b3c4d5e6f7a8b9c0) | Excel Sheet: Regional_Market_QuickView
+Time Horizon: January 1, 2023 – May 13, 2024 | Focus: Metropolitan Geographic Benchmark
+====================================================================================================
+
+1. STRATEGIC CONTEXT & REGIONAL OPERATIONS CHARTER
+----------------------------------------------------------------------------------------------------
+Designed for Chief Operating Officers (COO), Regional Directors, and Supply Chain Logistics Leads. 
+It provides an intuitive, comprehensive comparison of New Zealand's 5 major metropolitan commerce hubs, 
+evaluating whether revenue scale, profit generation, and transaction activity are balanced geographically.
+
+2. CORE REGIONAL KPIS & SCORECARD BENCHMARKS
+----------------------------------------------------------------------------------------------------
+  • Leading Region by Sales:  $108,707.96 NZD (Christchurch – 108 Orders)
+  • Highest Margin Hub:       20.54%          (Dunedin – $19,873.34 Profit on $96,730.29 Sales)
+  • Total Metropolitan Hubs:  5 Regional Hubs (100% Active Operational Coverage)
+
+3. VISUAL ARCHITECTURE & DETAILED NARRATIVE BREAKDOWN
+----------------------------------------------------------------------------------------------------
+[Visual 1] Regional Sales vs. Net Profit Comparison
+  - Visual Type: Clustered Column Chart (Dual Measure: Blue Sales vs Green Profit)
+  - Cities: Christchurch, Auckland, Wellington, Hamilton, Dunedin
+  - Narrative Insight:
+    Visualizes side-by-side volume versus margin. Christchurch achieves the highest sales bar ($108.7K), 
+    while Dunedin exhibits the tallest profit bar relative to its sales height ($19.87K profit).
+
+[Visual 2] Order Volume Distribution by Hub
+  - Visual Type: Proportional Donut Chart
+  - Slices:
+    * Christchurch: 108 Orders (21.6%)
+    * Wellington:   102 Orders (20.4%)
+    * Auckland:     99 Orders  (19.8%)
+    * Hamilton:     99 Orders  (19.8%)
+    * Dunedin:      91 Orders  (18.2%)
+  - Narrative Insight:
+    Orders are remarkably well balanced, ranging between 91 and 108 transactions per hub. 
+    This confirms steady brand penetration across both North and South Islands.
+
+[Visual 3] Regional Commercial Ledger Summary Table
+  - Visual Type: Executive Summary Table with Formatted Totals
+  - Complete Performance Ledger:
+    * Christchurch: 108 Orders | $108,707.96 Sales | $19,675.29 Profit | 18.10% Margin | $1,006.56 AOV
+    * Auckland:     99 Orders  | $103,962.62 Sales | $18,970.62 Profit | 18.25% Margin | $1,050.13 AOV
+    * Wellington:   102 Orders | $102,965.87 Sales | $18,941.51 Profit | 18.30% Margin | $1,009.47 AOV
+    * Hamilton:     99 Orders  | $99,800.93 Sales  | $18,361.58 Profit | 18.40% Margin | $1,008.09 AOV
+    * Dunedin:      91 Orders  | $96,730.29 Sales  | $19,873.34 Profit | 20.54% Margin | $1,062.97 AOV
+    * TOTAL:        499 Orders | $512,167.67 Sales | $95,822.34 Profit | 18.71% Margin | $1,026.39 AOV
+
+4. REGIONAL OPERATIONAL RECOMMENDATIONS
+----------------------------------------------------------------------------------------------------
+  1. Optimize Logistics in Auckland & Hamilton: Auckland delivers the highest AOV ($1,050.13) among North Island 
+     cities but lags in profit margin compared to Dunedin. Refine local courier agreements.
+  2. Inventory Buffering in Christchurch: As Christchurch handles 21.6% of national volume, establish local safety 
+     stock to prevent backorders during peak Q3/Q4 cycles.
+====================================================================================================

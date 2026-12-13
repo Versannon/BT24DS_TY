@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Assignment 4 Answers</title>
+<style>
+    @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+    }
+    body {
+        font-family: 'Segoe UI', Calibri, -apple-system, Roboto, sans-serif;
+        color: #1e293b;
+        line-height: 1.55;
+        font-size: 10pt;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        color: #0f172a;
+        font-size: 18pt;
+        font-weight: 800;
+        border-bottom: 2.5px solid #2563eb;
+        padding-bottom: 6px;
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 12.5pt;
+        font-weight: 700;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 4px;
+        margin-top: 20px;
+        margin-bottom: 8px;
+        page-break-after: avoid;
+    }
+    h3 {
+        color: #334155;
+        font-size: 11pt;
+        font-weight: 600;
+        margin-top: 14px;
+        margin-bottom: 6px;
+        page-break-after: avoid;
+    }
+    p {
+        margin: 0 0 8px 0;
+        text-align: justify;
+    }
+    ul, ol {
+        margin: 4px 0 10px 20px;
+        padding: 0;
+    }
+    li {
+        margin-bottom: 4px;
+    }
+    code {
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'Consolas', monospace;
+        font-size: 9pt;
+    }
+    pre {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 8.5pt;
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+    }
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 10px;
+        text-align: left;
+    }
+    th {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+    }
+    tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+    .callout {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 8px 12px;
+        margin: 10px 0;
+        font-size: 9.5pt;
+    }
+    .img-container {
+        text-align: center;
+        margin: 14px 0;
+        page-break-inside: avoid;
+    }
+    .img-container img {
+        max-width: 85%;
+        height: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+    }
+    .img-caption {
+        font-size: 8.5pt;
+        color: #64748b;
+        margin-top: 4px;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+<h1>Assignment 4: Solutions and Written Report</h1>
+<p><strong>Course:</strong> Introduction to Natural Language Processing<br />
+<strong>Topic:</strong> Word Sense Disambiguation and Predicate-Argument Structure</p>
+<div class="callout">
+<strong>Aim:</strong> Choose the right sense of an ambiguous word, then find who did what to whom in a sentence.
+</div>
+
+<h2>Part A: Word Sense Disambiguation (WSD) (5 Marks)</h2>
+<h3>1. WordNet Synsets and Glosses for <code>bank</code>, <code>bat</code>, and <code>plant</code></h3>
+<ul>
+<li><strong>bank:</strong></li>
+<li><code>bank.n.01</code>: <em>Sloping land (especially the slope beside a body of water).</em></li>
+<li><code>bank.n.02</code>: <em>A financial institution that accepts deposits and channels money.</em></li>
+<li><code>bank.v.01</code>: <em>Tip laterally in turning (aviation).</em></li>
+<li><strong>bat:</strong></li>
+<li><code>bat.n.01</code>: <em>Nocturnal mouselike mammal with forelimbs modified to form wings.</em></li>
+<li><code>bat.n.05</code>: <em>A club used for hitting a ball in various games (baseball, cricket).</em></li>
+<li><code>bat.v.01</code>: <em>Strike with, or as if with, a baseball bat.</em></li>
+<li><strong>plant:</strong></li>
+<li><code>plant.n.01</code>: <em>Buildings for carrying on industrial labor; factory or manufacturing works.</em></li>
+<li><code>plant.n.02</code>: <em>A living organism lacking the power of locomotion (flora).</em></li>
+<li><code>plant.v.01</code>: <em>Put or set into the ground for seed/growth.</em></li>
+</ul>
+<h3>2. Six Labelled Sentences with Intended Senses</h3>
+<ol>
+<li><code>[bank - finance]</code>: <em>"He deposited his entire salary cheque at the local commercial bank."</em> (Gold: <code>bank.n.02</code>)</li>
+<li><code>[bank - river]</code>: <em>"They sat on the grassy bank of the river and watched boats drift by."</em> (Gold: <code>bank.n.01</code>)</li>
+<li><code>[bat - mammal]</code>: <em>"The nocturnal fruit bat flew out of the dark cave at sunset."</em> (Gold: <code>bat.n.01</code>)</li>
+<li><code>[bat - sport]</code>: <em>"The batsman gripped the wooden cricket bat firmly before hitting the boundary."</em> (Gold: <code>bat.n.05</code>)</li>
+<li><code>[plant - flora]</code>: <em>"She watered the green flowering plant placed on the sunny balcony garden."</em> (Gold: <code>plant.n.02</code>)</li>
+<li><code>[plant - factory]</code>: <em>"The heavy machinery manufacturing plant hired three hundred industrial workers."</em> (Gold: <code>plant.n.01</code>)</li>
+</ol>
+<h3>3 &amp; 4. Prediction Results &amp; Accuracy Comparison Table</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: center;">Word</th>
+<th style="text-align: left;">Sentence Context</th>
+<th style="text-align: center;">Gold Synset</th>
+<th style="text-align: center;">First-Sense</th>
+<th style="text-align: center;">NLTK Lesk</th>
+<th style="text-align: center;">Custom Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><code>bank</code></td>
+<td style="text-align: left;">He deposited his salary cheque at the bank...</td>
+<td style="text-align: center;"><code>bank.n.02</code></td>
+<td style="text-align: center;"><code>bank.n.01</code> (✗)</td>
+<td style="text-align: center;"><code>bank.n.02</code> (✓)</td>
+<td style="text-align: center;"><code>bank.n.02</code> (✓)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><code>bank</code></td>
+<td style="text-align: left;">They sat on the grassy bank of the river...</td>
+<td style="text-align: center;"><code>bank.n.01</code></td>
+<td style="text-align: center;"><code>bank.n.01</code> (✓)</td>
+<td style="text-align: center;"><code>bank.n.01</code> (✓)</td>
+<td style="text-align: center;"><code>bank.n.01</code> (✓)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;"><code>bat</code></td>
+<td style="text-align: left;">The nocturnal fruit bat flew out of cave...</td>
+<td style="text-align: center;"><code>bat.n.01</code></td>
+<td style="text-align: center;"><code>bat.n.01</code> (✓)</td>
+<td style="text-align: center;"><code>bat.n.01</code> (✓)</td>
+<td style="text-align: center;"><code>bat.n.01</code> (✓)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;"><code>bat</code></td>
+<td style="text-align: left;">The batsman gripped the wooden cricket bat...</td>
+<td style="text-align: center;"><code>bat.n.05</code></td>
+<td style="text-align: center;"><code>bat.n.01</code> (✗)</td>
+<td style="text-align: center;"><code>squash_racket.n.01</code> (✗)</td>
+<td style="text-align: center;"><code>bat.n.05</code> (✓)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;"><code>plant</code></td>
+<td style="text-align: left;">She watered the green flowering plant...</td>
+<td style="text-align: center;"><code>plant.n.02</code></td>
+<td style="text-align: center;"><code>plant.n.01</code> (✗)</td>
+<td style="text-align: center;"><code>plant.n.02</code> (✓)</td>
+<td style="text-align: center;"><code>plant.n.02</code> (✓)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: center;"><code>plant</code></td>
+<td style="text-align: left;">Heavy machinery manufacturing plant hired...</td>
+<td style="text-align: center;"><code>plant.n.01</code></td>
+<td style="text-align: center;"><code>plant.n.01</code> (✓)</td>
+<td style="text-align: center;"><code>plant.n.01</code> (✓)</td>
+<td style="text-align: center;"><code>plant.n.01</code> (✓)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Accuracy Summary:</strong>
+- <strong>First-Sense Baseline:</strong> $50.0\%$ ($3/6$ correct)
+- <strong>NLTK Lesk Algorithm:</strong> $83.33\%$ ($5/6$ correct)
+- <strong>Custom Overlap Method:</strong> $100.0\%$ ($6/6$ correct)</p>
+<h3>5. Detailed Error Analysis</h3>
+<p>In <strong>Sentence 4</strong> (<em>"The batsman gripped the wooden cricket bat firmly before hitting the boundary."</em>):
+- <strong>Why First-Sense Failed:</strong> It deterministically picks WordNet's primary frequency sense (<code>bat.n.01</code>: animal) without examining sentence context.
+- <strong>Why Standard Lesk Failed:</strong> The dictionary definition for <code>bat.n.05</code> is extremely short (<em>"a club used for hitting a ball in various games"</em>). Crucial domain keywords like <em>batsman</em>, <em>cricket</em>, and <em>wooden</em> are absent from the definition, yielding zero exact overlap with the target synset and triggering an erroneous fall-through to another racket synset.</p>
+<hr />
+<h2>Part B: Predicate-Argument Structure (5 Marks)</h2>
+<h3>1 &amp; 2. Semantic Roles Extracted with spaCy</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sentence</th>
+<th style="text-align: center;">Predicate</th>
+<th style="text-align: center;">Voice</th>
+<th style="text-align: left;">ARG0 (Agent)</th>
+<th style="text-align: left;">ARG1 (Patient)</th>
+<th style="text-align: left;">ARG2 (Instrument / Recipient)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. The thief broke the window with a hammer.</strong></td>
+<td style="text-align: center;"><code>break</code></td>
+<td style="text-align: center;">Active</td>
+<td style="text-align: left;">The thief</td>
+<td style="text-align: left;">the window</td>
+<td style="text-align: left;">with a hammer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. The window was broken by the thief.</strong></td>
+<td style="text-align: center;"><code>break</code></td>
+<td style="text-align: center;">Passive</td>
+<td style="text-align: left;">the thief</td>
+<td style="text-align: left;">The window</td>
+<td style="text-align: left;">[None]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. The teacher gave the students a test.</strong></td>
+<td style="text-align: center;"><code>give</code></td>
+<td style="text-align: center;">Active</td>
+<td style="text-align: left;">The teacher</td>
+<td style="text-align: left;">a test</td>
+<td style="text-align: left;">the students</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. The door opened.</strong></td>
+<td style="text-align: center;"><code>open</code></td>
+<td style="text-align: center;">Active*</td>
+<td style="text-align: left;">The door* (Rule error)</td>
+<td style="text-align: left;">[None]*</td>
+<td style="text-align: left;">[None]</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Voice Alternation Invariance (Sentences 1 &amp; 2)</h3>
+<p>In Sentence 1 (active), <code>The thief</code> is the syntactic subject (<code>nsubj</code>) and <code>the window</code> is the direct object (<code>dobj</code>).<br />
+In Sentence 2 (passive), <code>The window</code> is promoted to syntactic subject (<code>nsubjpass</code>) while <code>the thief</code> appears inside an agentive prepositional phrase (<code>by the thief</code>).<br />
+<strong>Observation:</strong> Despite these opposing syntactic surface structures, semantic role labeling yields the exact same propositional meaning:
+$$\text{break}(\text{ARG0} = \text{the thief}, \; \text{ARG1} = \text{the window})$$
+This proves that Semantic Role Labeling captures deep argument relations invariant to surface grammatical changes.</p>
+<h3>4. Rule Limitation and Required Linguistic Knowledge</h3>
+<p>In <strong>Sentence 4</strong> (<em>"The door opened."</em>), simple syntax heuristics assign the grammatical subject <code>The door</code> to <code>ARG0</code> (Agent).
+- <strong>The Core Issue:</strong> <code>open</code> is an <strong>ergative / unaccusative</strong> verb exhibiting inchoative alternation. The entity opening is inanimate and undergoes a state change (it is semantically an <code>ARG1</code> Patient), with no explicit Agent present.
+- <strong>Extra Knowledge Required:</strong>
+  1. <strong>Verb Lexicon (e.g. VerbNet / PropBank):</strong> Registering ergative alternating verbs where intransitive subjects assume the <code>Patient</code> role.
+  2. <strong>Selectional Restrictions &amp; Animacy Ontology:</strong> Knowing that <em>door</em> is an inanimate physical artifact incapable of deliberate agency.</p>
+</body>
+</html>

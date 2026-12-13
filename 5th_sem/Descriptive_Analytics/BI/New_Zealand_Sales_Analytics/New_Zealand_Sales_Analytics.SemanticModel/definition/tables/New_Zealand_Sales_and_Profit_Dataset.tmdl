@@ -1,0 +1,173 @@
+table New_Zealand_Sales_and_Profit_Dataset
+	lineageTag: 1a927433-bbe4-4103-bae1-dd481c96ced6
+
+	/// Total gross sales across all transactions
+	measure 'Total Sales' = SUM('New_Zealand_Sales_and_Profit_Dataset'[Sales])
+		formatString: $#,##0.00
+		displayFolder: 01 Key Metrics
+		lineageTag: 88ecad21-445c-4035-b841-56b629931989
+
+	/// Total net profit across all transactions
+	measure 'Total Profit' = SUM('New_Zealand_Sales_and_Profit_Dataset'[Profit])
+		formatString: $#,##0.00
+		displayFolder: 01 Key Metrics
+		lineageTag: d9de72b2-3e60-4454-a0ea-df566a73ead3
+
+	/// Total count of unique customer orders
+	measure 'Total Orders' = DISTINCTCOUNT('New_Zealand_Sales_and_Profit_Dataset'[Order_ID])
+		formatString: #,##0
+		displayFolder: 01 Key Metrics
+		lineageTag: f2dd097b-2f66-4e45-995f-d21fcbf2ab32
+
+	/// Average revenue generated per order
+	measure 'Average Order Value' = DIVIDE([Total Sales], [Total Orders], 0)
+		formatString: $#,##0.00
+		displayFolder: 01 Key Metrics
+		lineageTag: 22e03c08-053d-4cc5-b175-58b012f9f1e2
+
+	/// Overall profit margin percentage
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Sales], 0)
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+		lineageTag: aada2652-3f66-42ce-b2d2-7f5cf6f0bdc2
+
+	/// Average profit generated per order
+	measure 'Average Profit Per Order' = DIVIDE([Total Profit], [Total Orders], 0)
+		formatString: $#,##0.00
+		displayFolder: 02 Profitability
+		lineageTag: bac9c37c-5388-46d1-9d9c-bb7350b8f8d7
+
+	/// Count of orders yielding non-negative profit
+	measure 'Profitable Orders' = CALCULATE([Total Orders], 'New_Zealand_Sales_and_Profit_Dataset'[Profit] >= 0)
+		formatString: #,##0
+		displayFolder: 02 Profitability
+		lineageTag: 0f50261d-392e-479f-8327-07794dc46512
+
+	/// Percentage of orders that are profitable
+	measure 'Profitable Order %' = DIVIDE([Profitable Orders], [Total Orders], 0)
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+		lineageTag: 513389db-48ee-4f1a-b9d1-ca03bad4282d
+
+	/// Count of orders generating negative profit
+	measure 'Total Loss Orders' = CALCULATE([Total Orders], 'New_Zealand_Sales_and_Profit_Dataset'[Profit] < 0)
+		formatString: #,##0
+		displayFolder: 03 Risk & Loss Analysis
+		lineageTag: 14cfa265-683d-477e-97c0-6edc8efc33bd
+
+	/// Percentage of total orders that resulted in a loss
+	measure 'Loss Order %' = DIVIDE([Total Loss Orders], [Total Orders], 0)
+		formatString: 0.0%
+		displayFolder: 03 Risk & Loss Analysis
+		lineageTag: f196bf45-1128-456f-8c0a-f14687c73e8e
+
+	/// Total dollar value of negative profit
+	measure 'Total Loss Amount' = CALCULATE(SUM('New_Zealand_Sales_and_Profit_Dataset'[Profit]), 'New_Zealand_Sales_and_Profit_Dataset'[Profit] < 0)
+		formatString: $#,##0.00
+		displayFolder: 03 Risk & Loss Analysis
+		lineageTag: 68142fb6-5508-4794-808e-c4acc41d52b1
+
+	/// Year-to-date cumulative sales
+	measure 'Sales YTD' = TOTALYTD([Total Sales], 'Dim_Date'[Date])
+		formatString: $#,##0.00
+		displayFolder: 04 Time Intelligence
+		lineageTag: 04ae871b-f9a1-4662-a069-1fb43537c45e
+
+	/// Year-to-date cumulative profit
+	measure 'Profit YTD' = TOTALYTD([Total Profit], 'Dim_Date'[Date])
+		formatString: $#,##0.00
+		displayFolder: 04 Time Intelligence
+		lineageTag: aedd1371-60d1-4d58-8ae0-70611671b7f9
+
+	/// Sales from the equivalent period in previous year
+	measure 'Sales Prior Year' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Dim_Date'[Date]))
+		formatString: $#,##0.00
+		displayFolder: 04 Time Intelligence
+		lineageTag: f18d7986-9c86-4fbd-adbc-1183ff251ed9
+
+	/// Year-over-year sales percentage growth
+	measure 'Sales YoY Growth %' = VAR Prev = [Sales Prior Year] RETURN IF(ISBLANK(Prev) || Prev = 0, BLANK(), DIVIDE([Total Sales] - Prev, Prev, 0))
+		formatString: 0.0%
+		displayFolder: 04 Time Intelligence
+		lineageTag: 23869ab0-166a-4624-ad87-449b2f791eaa
+
+	column Order_ID
+		dataType: string
+		lineageTag: 5bb9ace9-7d03-4892-a1b9-0f195dd6071b
+		summarizeBy: none
+		sourceColumn: Order_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 672e7648-9a9c-403d-9a18-08154346803e
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 18108f1b-a881-47b1-9b51-7de8e008e05c
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 8f7b3e6f-e601-46e2-ba66-a84069808021
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 3074c56a-6e7b-452a-a9ee-f74e06ec8f31
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: 72ffde7b-f490-4db1-af33-47bb496741c2
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Order_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa94a12c-6a04-4268-9642-e790057ea77b
+		summarizeBy: none
+		sourceColumn: Order_Date
+
+		variation Variation
+			isDefault
+			relationship: bb2968b7-ad8a-46ef-9aa4-b2f68d83efd9
+			defaultHierarchy: LocalDateTable_0f6fa870-7d7a-424a-919b-f016bec54407.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition New_Zealand_Sales_and_Profit_Dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Soham\Repositories\BT24DS_TY\5th_sem\Descriptive_Analytics\BI\New_Zealand_Sales_and_Profit_Dataset.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order_ID", type text}, {"Product", type text}, {"Category", type text}, {"Region", type text}, {"Sales", type number}, {"Profit", type number}, {"Order_Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

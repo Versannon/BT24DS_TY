@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "New_Zealand_Sales_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7ca03fd8-bede-4557-9ea3-f43ad857a86b"
+  }
+}

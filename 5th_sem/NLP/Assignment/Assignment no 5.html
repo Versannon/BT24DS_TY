@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Assignment no 5</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+        margin: 25mm 20mm 25mm 20mm;
+        color: #1e293b;
+        line-height: 1.6;
+        font-size: 11pt;
+    }
+    h1 {
+        color: #0f172a;
+        font-size: 18pt;
+        border-bottom: 2px solid #2563eb;
+        padding-bottom: 5px;
+        margin-top: 0;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 13pt;
+        margin-top: 20px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+    }
+    h3 {
+        color: #1e293b;
+        font-size: 11.5pt;
+        margin-top: 15px;
+    }
+    p {
+        margin: 8px 0;
+    }
+    ol, ul {
+        margin: 8px 0 12px 20px;
+    }
+    li {
+        margin-bottom: 6px;
+    }
+    code {
+        background: #f1f5f9;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'Consolas', monospace;
+        font-size: 10pt;
+    }
+    pre {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 10px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 9.5pt;
+    }
+    .aim {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        font-size: 10.5pt;
+    }
+</style>
+</head>
+<body>
+<h1>Assignment no. 5</h1>
+<p><strong>Course:</strong> Introduction to Natural Language Processing<br />
+<strong>Topic:</strong> N-Gram Language Modeling, Smoothing and Perplexity</p>
+<div class="aim">
+<strong>Aim:</strong> Build a bigram language model on the Brown corpus, handle unseen words and word pairs, and compare models by perplexity.
+</div>
+
+<h3>Tasks:</h3>
+<ol>
+<li><strong>Load the news category of the Brown corpus</strong> with <code>brown.sents(categories='news')</code>. Lowercase it and add <code>&lt;s&gt;</code> and <code>&lt;/s&gt;</code> to every sentence.</li>
+<li><strong>Split the sentences</strong> 80% train, 10% development, 10% test. Do not shuffle the test sentences into the training set.</li>
+<li><strong>Build the vocabulary from the training set.</strong> Replace every word that occurs only once by <code>&lt;unk&gt;</code>, and map unseen words in the dev and test sets to <code>&lt;unk&gt;</code>.</li>
+<li><strong>Build bigram counts in a dictionary</strong> keyed by the previous word, so that a lookup does not scan the vocabulary.</li>
+<li><strong>Implement three bigram probability functions:</strong></li>
+<li>(i) Maximum likelihood estimation (MLE)</li>
+<li>(ii) Add-k smoothing with $k$ chosen on the dev set from ${1, 0.1, 0.01}$</li>
+<li>(iii) Linear interpolation of the bigram and unigram models with weight $\lambda$ chosen on the dev set</li>
+<li><strong>Write a function for perplexity:</strong> $\exp$ of the negative average log probability per word. Report the perplexity of each model on the test set in a table. If a model gives probability 0, report infinity and say why.</li>
+<li><strong>Write <code>suggest_next(sentence, n=3)</code></strong> that returns the $n$ most likely next words. Handle a one-word input and an unseen last word without crashing. Test it on three sentences of your own.</li>
+<li><strong>Draw a flowchart</strong> for the whole pipeline, from loading the corpus to the perplexity table.</li>
+</ol>
+<h3>Answer in writing (short):</h3>
+<ul>
+<li><strong>What does a lower perplexity mean, and can you compare perplexities of two models that use different vocabularies?</strong></li>
+</ul>
+</body>
+</html>

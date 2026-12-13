@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "New_Zealand_Sales_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "19b8e05f-f015-4c9d-a441-f171085c8145"
+  }
+}

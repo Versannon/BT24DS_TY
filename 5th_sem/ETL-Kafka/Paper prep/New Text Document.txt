@@ -1,0 +1,46 @@
+Q. A hospital wants to develop a real-time healthcare data processing system to monitor patient health conditions, medical records and doctor appointments. Answer the following:
+(a) Explain how patient data can be collected from hospital databases, medical devices and external APIs. (4 marks)
+(b) Design a Kafka-based data ingestion pipeline using Producers, Topics, Partitions and Consumer Groups. (4 marks)
+(c) Explain how Apache Spark or Kafka Streams can process real-time patient data to identify abnormal health conditions. (4 marks)
+(d) Discuss how feature engineering and machine learning pipelines can help predict patient health risks and support medical decisions. (4 marks)
+(e) Explain how processed data can be stored in a data warehouse and displayed through dashboards. Discuss data security, privacy and access control. (4 marks)
+Draw a complete end-to-end architecture diagram of the proposed healthcare data processing system.
+
+Answer:
+A. Data collection:
+    > Hospital database
+    > Medical devices
+    > Mobile application
+    > IOT devices
+    > External API’s
+
+B. kafka based Data ingestion
+    > Producer: 
+    > Topic: 
+    > Partitions:
+    > Consumer group: 
+
+C. Real time data processing
+   > Readings is abnormal
+   > Alerts 
+
+D. Feature engineering and Machine Learning
+   > Average heart health
+   > Blood pressure
+   > Oxygen level
+   > Patient age
+   > Medical history
+
+E. Storage, Dashboard, privacy, and access control
+   > Data lakes: stores the raw data of the patient
+   > Data warehouse: Stores the processed historic data.
+   > Databases: if the data is structured, data can be stored in DB’s. eg MySQL, Oracle DB’s.
+
+
+  Dashboards:
+   > Power BI
+   > Tableau
+   > Qlik or talend
+
+  Security:
+     > Encryption

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Assignment 5 Answers</title>
+<style>
+    @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+    }
+    body {
+        font-family: 'Segoe UI', Calibri, -apple-system, Roboto, sans-serif;
+        color: #1e293b;
+        line-height: 1.55;
+        font-size: 10pt;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        color: #0f172a;
+        font-size: 18pt;
+        font-weight: 800;
+        border-bottom: 2.5px solid #2563eb;
+        padding-bottom: 6px;
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 12.5pt;
+        font-weight: 700;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 4px;
+        margin-top: 20px;
+        margin-bottom: 8px;
+        page-break-after: avoid;
+    }
+    h3 {
+        color: #334155;
+        font-size: 11pt;
+        font-weight: 600;
+        margin-top: 14px;
+        margin-bottom: 6px;
+        page-break-after: avoid;
+    }
+    p {
+        margin: 0 0 8px 0;
+        text-align: justify;
+    }
+    ul, ol {
+        margin: 4px 0 10px 20px;
+        padding: 0;
+    }
+    li {
+        margin-bottom: 4px;
+    }
+    code {
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'Consolas', monospace;
+        font-size: 9pt;
+    }
+    pre {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 8.5pt;
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+    }
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 10px;
+        text-align: left;
+    }
+    th {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+    }
+    tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+    .callout {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 8px 12px;
+        margin: 10px 0;
+        font-size: 9.5pt;
+    }
+    .img-container {
+        text-align: center;
+        margin: 14px 0;
+        page-break-inside: avoid;
+    }
+    .img-container img {
+        max-width: 85%;
+        height: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+    }
+    .img-caption {
+        font-size: 8.5pt;
+        color: #64748b;
+        margin-top: 4px;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+<h1>Assignment 5: Solutions and Written Report</h1>
+<p><strong>Course:</strong> Introduction to Natural Language Processing<br />
+<strong>Topic:</strong> Bigram Language Modeling, Smoothing and Perplexity</p>
+<div class="callout">
+<strong>Aim:</strong> Build a bigram language model on the Brown corpus, handle unseen words and word pairs, and compare models by perplexity.
+</div>
+
+<h2>Tasks 1 - 4: Corpus Setup &amp; Bigram Representation</h2>
+<ol>
+<li><strong>Corpus Loading:</strong> Extracted $4,623$ sentences from <code>brown.sents(categories='news')</code>, normalized all characters to lowercase, and padded sentences with boundary tokens <code>&lt;s&gt;</code> and <code>&lt;/s&gt;</code>.</li>
+<li><strong>Dataset Partitioning:</strong> Applied sequential train/dev/test split without test shuffling:</li>
+<li><strong>Training Set:</strong> $3,698$ sentences ($80\%$)</li>
+<li><strong>Development Set:</strong> $462$ sentences ($10\%$)</li>
+<li><strong>Test Set:</strong> $463$ sentences ($10\%$)</li>
+<li><strong>Vocabulary &amp; Out-of-Vocabulary (OOV) Mapping:</strong></li>
+<li>Singletons (frequency $1$ in training set) replaced by <code>&lt;unk&gt;</code>.</li>
+<li>Resulting vocabulary size: $|V| = 6,707$ words.</li>
+<li>All unseen dev and test tokens systematically mapped to <code>&lt;unk&gt;</code>.</li>
+<li><strong>Efficient Storage:</strong> Bigram counts structured as a nested dictionary <code>dict[w_{i-1}][w_i]</code>, providing instant $\mathcal{O}(1)$ frequency lookups without vocabulary scanning.</li>
+</ol>
+<h2>Tasks 5 &amp; 6: Language Models and Perplexity Evaluation</h2>
+<h3>Hyperparameter Tuning on Development Set:</h3>
+<ul>
+<li><strong>Add-$k$ Smoothing:</strong> Tested $k \in {1, 0.1, 0.01}$. Optimal $k = 0.01$ (Dev Perplexity: $422.38$).</li>
+<li><strong>Linear Interpolation:</strong> Tested $\lambda \in [0.1, 0.9]$. Optimal $\lambda = 0.7$ (Dev Perplexity: $279.79$).</li>
+</ul>
+<h3>Test Set Perplexity Evaluation Table</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model Name</th>
+<th style="text-align: center;">Hyperparameters</th>
+<th style="text-align: center;">Test Perplexity ($PP$)</th>
+<th style="text-align: left;">Theoretical Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Maximum Likelihood (MLE)</strong></td>
+<td style="text-align: center;">None</td>
+<td style="text-align: center;"><strong>$\infty$ (Infinity)</strong></td>
+<td style="text-align: left;">Unseen bigrams in test set have $C(w_{i-1}, w_i) = 0 \implies P = 0$. $\log(0) = -\infty$, making perplexity infinite.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Add-$k$ Smoothing</strong></td>
+<td style="text-align: center;">$k = 0.01$</td>
+<td style="text-align: center;"><strong>$415.52$</strong></td>
+<td style="text-align: left;">Distributes uniform probability mass to all zero-count bigrams; successfully avoids infinite perplexity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linear Interpolation</strong></td>
+<td style="text-align: center;">$\lambda = 0.7$</td>
+<td style="text-align: center;"><strong>$275.40$</strong></td>
+<td style="text-align: left;">Combines bigram distribution with unigram backoff; achieves lowest perplexity and best predictive performance.</td>
+</tr>
+</tbody>
+</table>
+<h2>Task 7: Next-Word Suggestion Function (<code>suggest_next</code>)</h2>
+<p>The function predicts the top-$n$ candidate completions using the optimal interpolated model. Unseen inputs are gracefully handled via <code>&lt;unk&gt;</code> mapping:
+- <strong>Sentence 1:</strong> <em>"The president addressed the nation from the white"</em><br />
+  $\to$ <strong>Top-3 Predictions:</strong> <code>['house', 'man', 'door']</code>
+- <strong>Sentence 2 (One-word):</strong> <em>"government"</em><br />
+  $\to$ <strong>Top-3 Predictions:</strong> <code>['is', 'and', 'to']</code>
+- <strong>Sentence 3 (Unseen OOV):</strong> <em>"quantumcomputeronics"</em><br />
+  $\to$ <strong>Top-3 Predictions:</strong> <code>['the', 'of', 'and']</code></p>
+<h2>Task 8: End-to-End Language Modeling Pipeline Flowchart</h2>
+<div class="img-container">
+  <img src="lm_pipeline_flowchart.png" alt="Language Model Pipeline Flowchart">
+  <div class="img-caption">Figure 5.1: Complete Bigram Language Modeling, Tuning, and Evaluation Pipeline</div>
+</div>
+
+<h2>Written Short Answers</h2>
+<ol>
+<li><strong>What does a lower perplexity mean?</strong><br />
+   Perplexity ($PP(W) = \exp{-\frac{1}{N}\sum \ln P(w_i \mid w_{i-1})}$) represents the <strong>effective branching factor</strong> of the language model. A lower perplexity indicates that the model assigns higher probability to the observed test words and is less uncertain when predicting consecutive tokens.</li>
+<li><strong>Can you compare perplexities of two models that use different vocabularies?</strong><br />
+<strong>No.</strong> Perplexity is intrinsically tied to vocabulary size $|V|$. A model with a tiny vocabulary (or one that maps many rare words to <code>&lt;unk&gt;</code>) distributes probability mass over fewer possibilities, artificially reducing perplexity. For perplexity to serve as a valid comparative metric, models must share identical vocabularies, tokenization, and test sets.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Assignment 3 Answers</title>
+<style>
+    @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+    }
+    body {
+        font-family: 'Segoe UI', Calibri, -apple-system, Roboto, sans-serif;
+        color: #1e293b;
+        line-height: 1.55;
+        font-size: 10pt;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        color: #0f172a;
+        font-size: 18pt;
+        font-weight: 800;
+        border-bottom: 2.5px solid #2563eb;
+        padding-bottom: 6px;
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 12.5pt;
+        font-weight: 700;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 4px;
+        margin-top: 20px;
+        margin-bottom: 8px;
+        page-break-after: avoid;
+    }
+    h3 {
+        color: #334155;
+        font-size: 11pt;
+        font-weight: 600;
+        margin-top: 14px;
+        margin-bottom: 6px;
+        page-break-after: avoid;
+    }
+    p {
+        margin: 0 0 8px 0;
+        text-align: justify;
+    }
+    ul, ol {
+        margin: 4px 0 10px 20px;
+        padding: 0;
+    }
+    li {
+        margin-bottom: 4px;
+    }
+    code {
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'Consolas', monospace;
+        font-size: 9pt;
+    }
+    pre {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 8.5pt;
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+    }
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 10px;
+        text-align: left;
+    }
+    th {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+    }
+    tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+    .callout {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 8px 12px;
+        margin: 10px 0;
+        font-size: 9.5pt;
+    }
+    .img-container {
+        text-align: center;
+        margin: 14px 0;
+        page-break-inside: avoid;
+    }
+    .img-container img {
+        max-width: 85%;
+        height: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+    }
+    .img-caption {
+        font-size: 8.5pt;
+        color: #64748b;
+        margin-top: 4px;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+<h1>Assignment 3: Solutions and Written Report</h1>
+<p><strong>Course:</strong> Introduction to Natural Language Processing<br />
+<strong>Topic:</strong> Top-Down and CYK Parsing with Ambiguity Analysis</p>
+<div class="callout">
+<strong>Aim:</strong> Implement a top-down parser and a CYK parser for a small grammar, and show how many parses an ambiguous sentence has.
+</div>
+
+<h2>Grammar Specification</h2>
+<pre><code>S  -&gt; NP VP
+NP -&gt; Det N | NP PP
+VP -&gt; V NP | VP PP
+PP -&gt; P NP
+Det -&gt; the | a
+N  -&gt; man | dog | telescope | park
+V  -&gt; saw | chased
+P  -&gt; with | in
+</code></pre>
+<h2>Task 1: Tokenization</h2>
+<p>Sentences are tokenized using regular expression word boundary extraction <code>\b\w+\b</code> and lowercased to match grammar terminal lexemes:</p>
+<pre><code class="language-python">def tokenize(sentence):
+    import re
+    return re.findall(r'\b\w+\b', sentence.lower())
+</code></pre>
+<h2>Task 2: Recursive-Descent Parser with Left-Recursion Elimination</h2>
+<h3>Why the Original Grammar Causes Infinite Loops:</h3>
+<p>The productions <code>NP -&gt; NP PP</code> and <code>VP -&gt; VP PP</code> exhibit <strong>direct left-recursion</strong>. In top-down recursive descent, expanding <code>NP</code> invokes the <code>NP</code> procedure again at the exact same token index prior to consuming any terminal words:
+$$\text{NP} \to \text{NP}\;\text{PP} \to \text{NP}\;\text{PP}\;\text{PP} \to \dots$$
+This consumes the entire call stack and throws a <code>RecursionError</code> / stack overflow.</p>
+<h3>Elimination of Left-Recursion:</h3>
+<p>We transform the grammar by introducing tail non-terminals:
+- $\text{NP} \to \text{NP}<em>{\text{base}}\;\text{NP}</em>{\text{tail}}$
+  - $\text{NP}<em>{\text{base}} \to \text{Det}\;\text{N}$
+  - $\text{NP}</em>{\text{tail}} \to \text{PP}\;\text{NP}<em>{\text{tail}} \mid \epsilon$
+- $\text{VP} \to \text{VP}</em>{\text{base}}\;\text{VP}<em>{\text{tail}}$
+  - $\text{VP}</em>{\text{base}} \to \text{V}\;\text{NP}$
+  - $\text{VP}<em>{\text{tail}} \to \text{PP}\;\text{VP}</em>{\text{tail}} \mid \epsilon$</p>
+<p>Exhaustive backtracking is implemented to search every possible expansion branch until all tokens are matched.</p>
+<h2>Task 3: Chomsky Normal Form (CNF) &amp; CYK Parser</h2>
+<p>A CFG is in Chomsky Normal Form if each production is either $A \to B\;C$ or $A \to a$.
+In the provided grammar, all rules already strictly comply with CNF. The CYK chart parser uses dynamic programming with a 2D table storing constituents and back-pointer subtrees:
+- Base diagonal (length 1): $table[1][i] = { A \mid A \to w_i }$
+- Higher lengths ($l = 2 \dots n$): $table[l][i] = { A \mid A \to B\;C, B \in table[k][i], C \in table[l-k][i+k] }$</p>
+<h2>Task 4: Evaluation on Test Sentences</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sentence</th>
+<th style="text-align: left;">Top-Down Parser</th>
+<th style="text-align: left;">CYK Parser</th>
+<th style="text-align: left;">Number of Parses</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>(a) the man saw a dog</strong></td>
+<td style="text-align: left;">Valid (Accepted)</td>
+<td style="text-align: left;">Valid (Accepted)</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Grammatical</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>(b) park</strong></td>
+<td style="text-align: left;">Invalid (Rejected)</td>
+<td style="text-align: left;">Invalid (Rejected)</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">Incomplete constituent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>(c) the man saw the dog with a telescope</strong></td>
+<td style="text-align: left;">Valid (Accepted)</td>
+<td style="text-align: left;">Valid (Accepted)</td>
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;">Structurally Ambiguous</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>(d) dog the saw man a</strong></td>
+<td style="text-align: left;">Invalid (Rejected)</td>
+<td style="text-align: left;">Invalid (Rejected)</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">Ungrammatical word order</td>
+</tr>
+</tbody>
+</table>
+<h2>Task 5: Parse Trees and Semantic Interpretations for Sentence (c)</h2>
+<p>Sentence: <em>"the man saw the dog with a telescope"</em> produces <strong>2 distinct parse trees</strong>:</p>
+<h3>1. Parse Tree 1: VP-Attachment</h3>
+<ul>
+<li><strong>Bracketing:</strong> <code>(S (NP (Det the) (N man)) (VP (VP (V saw) (NP (Det the) (N dog))) (PP (P with) (NP (Det a) (N telescope)))))</code></li>
+<li><strong>Meaning:</strong> The prepositional phrase attaches to the verb phrase (<code>VP -&gt; VP PP</code>). The telescope is used by the man as an optical instrument to perform the seeing action.</li>
+</ul>
+<div class="img-container">
+  <img src="parse_tree_1.png" alt="Parse Tree 1 VP Attachment">
+  <div class="img-caption">Figure 3.1: Parse Tree 1 (VP-Attachment / Instrumental Modifier)</div>
+</div>
+
+<h3>2. Parse Tree 2: NP-Attachment</h3>
+<ul>
+<li><strong>Bracketing:</strong> <code>(S (NP (Det the) (N man)) (VP (V saw) (NP (NP (Det the) (N dog)) (PP (P with) (NP (Det a) (N telescope))))))</code></li>
+<li><strong>Meaning:</strong> The prepositional phrase attaches directly to the object noun phrase (<code>NP -&gt; NP PP</code>). The dog is in possession of the telescope when observed by the man.</li>
+</ul>
+<div class="img-container">
+  <img src="parse_tree_2.png" alt="Parse Tree 2 NP Attachment">
+  <div class="img-caption">Figure 3.2: Parse Tree 2 (NP-Attachment / Adjectival Modifier)</div>
+</div>
+
+<h2>Task 6: CYK Algorithm Flowchart</h2>
+<div class="img-container">
+  <img src="cyk_flowchart.png" alt="CYK Algorithm Flowchart">
+  <div class="img-caption">Figure 3.3: Systematic dynamic programming workflow of CYK Chart Parsing</div>
+</div>
+
+<h2>Written Short Answers</h2>
+<ol>
+<li><strong>Why does a top-down parser loop on <code>NP -&gt; NP PP</code>?</strong><br />
+   Because recursive-descent expands the leftmost symbol first. In <code>NP -&gt; NP PP</code>, the leftmost symbol is <code>NP</code>. The parser immediately calls itself again on the same position in the input string without advancing the token pointer, causing unbounded recursive depth and crashing with a stack overflow.</li>
+<li><strong>Which of your two parsers is better at reporting all parses, and why?</strong><br />
+   The <strong>CYK parser</strong> is significantly better because it runs in polynomial time $\mathcal{O}(n^3 \cdot |G|)$ via bottom-up dynamic programming. Rather than repeatedly traversing overlapping sub-derivations with exponential worst-case time like backtracking top-down parsers, CYK memoizes every sub-span constituent once and stores alternative back-pointers compactly in the parse table cells.</li>
+</ol>
+</body>
+</html>

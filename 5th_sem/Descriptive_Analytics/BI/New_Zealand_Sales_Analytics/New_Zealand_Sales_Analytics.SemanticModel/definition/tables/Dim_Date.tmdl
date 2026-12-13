@@ -1,0 +1,47 @@
+table Dim_Date
+	lineageTag: 7da45b6e-1fb9-4b54-a700-76d04d0b446b
+	dataCategory: Time
+
+	column Date
+		isUnique
+		lineageTag: a974b884-b186-4900-9f47-b4bbdd14f8cc
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year = YEAR(Dim_Date[Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a078d21-c94c-45f0-a105-b27838c8b83b
+
+	column 'Month Number' = MONTH(Dim_Date[Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 65b711e2-4b2e-49de-b956-870a2edad3d8
+
+	column YearMonth = YEAR(Dim_Date[Date]) * 100 + MONTH(Dim_Date[Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 30a20b9c-bca5-4104-b136-c19e8fe22e46
+
+	column Month = FORMAT(Dim_Date[Date], "mmm yyyy")
+		dataType: string
+		lineageTag: ee9c442e-2690-488c-9239-ae86eecfebe6
+		sortByColumn: YearMonth
+
+	column 'Month Name' = FORMAT(Dim_Date[Date], "mmmm")
+		dataType: string
+		lineageTag: c6476b7c-81d3-41cc-91b7-fce5a3d94a9a
+		sortByColumn: 'Month Number'
+
+	column Quarter = "Q" & FORMAT(Dim_Date[Date], "q yyyy")
+		dataType: string
+		lineageTag: 6554179a-023f-4c32-9f7c-2ae52c2891be
+
+	column 'Day of Week' = FORMAT(Dim_Date[Date], "dddd")
+		dataType: string
+		lineageTag: 58a3de3c-8e17-401d-95e8-a3b276169d46
+
+	partition Dim_Date = calculated
+		mode: import
+		source = CALENDAR(DATE(2023, 1, 1), DATE(2024, 12, 31))
+
